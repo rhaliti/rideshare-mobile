@@ -1,27 +1,33 @@
 # RideShare — Java 2
 
 ## 1. Problemi
-Arta ka nevojë të shkojë në AAB. Dreni ka dy vende të lira. RideShare i lidh duke i treguar Artës udhëtimin. Ajo kërkon vend dhe pret pranimin e Drenit.
+Arta duhet të shkojë në AAB, por nuk ka transport të sigurt. Dreni shkon në të njëjtin drejtim dhe ka dy vende të lira. RideShare i ndihmon të gjejnë njëri-tjetrin. Arta dërgon kërkesë për një vend dhe pret përgjigjen e Drenit. Vendi konfirmohet vetëm kur ai e pranon kërkesën.
 
 ## 2. Përdoruesit
-Udhëtari kërkon transport dhe sheh vendet e lira. Shoferi ofron vende dhe pranon ose refuzon kërkesat.
+- Udhëtari dëshiron të gjejë një udhëtim për AAB dhe të dijë nëse ka vend.
+- Shoferi dëshiron të ofrojë vende të lira dhe të pranojë ose të refuzojë kërkesat.
 
 ## 3. Tri ekranet
-1. Lista tregon destinacionin, orën dhe vendet. Prekja hap detajet.
-2. Detajet tregojnë shoferin dhe butonin Kërko vend. Me zero vende butoni çaktivizohet.
-3. Kërkesa shfaqet Në pritje deri në përgjigjen e shoferit.
+1. Lista e udhëtimeve tregon destinacionin, orën dhe vendet e lira. Prekja e udhëtimit hap detajet.
+2. Detajet tregojnë shoferin dhe vendet e lira. Butoni “Kërko vend” dërgon kërkesën. Kur nuk ka vende, butoni çaktivizohet.
+3. Kërkesa në pritje tregon se përgjigjja e shoferit ende nuk ka ardhur. Pas pranimit statusi bëhet “Konfirmuar”, ndërsa pas refuzimit “Refuzuar”.
 
 ## 4. MVP — vetëm tri veçori
-Lista e udhëtimeve; kërkesa për vend nga detajet; statusi i kërkesës.
+1. Shfaqja e listës së udhëtimeve me vende të lira.
+2. Hapja e detajeve dhe dërgimi i kërkesës për një vend.
+3. Shfaqja e statusit të kërkesës pas përgjigjes së shoferit.
 
 ## 5. Çfarë e lëmë për më vonë?
-Pagesat dhe gjurmimin në hartë.
+- Pagesat brenda aplikacionit.
+- Gjurmimi i makinës në hartë në kohë reale.
 
 ## 6. Si e provoj?
-Kërkoj vend dhe kontrolloj statusin Në pritje. Me zero vende kontrolloj që butoni të jetë i çaktivizuar. Pas pranimit statusi bëhet Konfirmuar.
+- Zgjedh një udhëtim për AAB me dy vende, shtyp “Kërko vend” dhe kontrolloj që shfaqet statusi “Në pritje”.
+- Për një udhëtim me zero vende kontrolloj që butoni është i çaktivizuar dhe shfaqet “Nuk ka vende të lira”.
+- Kontrolloj që statusi bëhet “Konfirmuar” vetëm pasi shoferi pranon kërkesën.
 
 ## 7. Prova me kolegun
-Prova me kolegun mbetet për t’u bërë. Skica thekson butonin dhe gjendjen pa vende. Pas provës do të shënoj ku u hutua kolegu dhe çfarë ndryshova.
+Prova me kolegun mbetet për t’u bërë. Do t’i kërkoj të gjejë një udhëtim për AAB dhe të kërkojë vend pa i treguar hapat. Do të shënoj ku u hutua dhe çfarë ndryshova në skicë. Gjatë rishikimit të skicës u theksua butoni “Kërko vend” dhe gjendja pa vende.
 
 ## 8. Ndihma nga AI
-AI ndihmoi me draftin e planit dhe skicën. Kontrolli personal dhe prova me kolegun mbeten për t’u bërë.
+Përdora AI për të përgatitur një draft të planit dhe skicën. Plani dallon kërkesën në pritje nga konfirmimi i shoferit. Mbetet të kontrolloj rrjedhën vetë dhe të bëj provën me kolegun.
