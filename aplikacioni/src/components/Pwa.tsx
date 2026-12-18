@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Udhetim } from "@/lib/udhetimet";
 export function Pwa() {
   useEffect(() => {
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
+    if ("serviceWorker" in navigator && window.isSecureContext)
       navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
   return null;

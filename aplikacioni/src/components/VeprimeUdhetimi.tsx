@@ -31,7 +31,9 @@ export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
     }, () => { setWaiting(false); setLocation("Vendndodhja nuk u mor. Shkruaj vendtakimin manualisht."); },
     { timeout: 10000, maximumAge: 0, enableHighAccuracy: true });
   }
-  return <div className="actions">
+  return <><dl className="details"><div><dt>Ora</dt><dd>{current.ora}</dd></div>
+    <div><dt>Shoferi</dt><dd>{current.shofer}</dd></div><div><dt>Vende të lira</dt><dd>{current.vende}</dd></div>
+    <div><dt>Vendtakimi</dt><dd>{current.vendtakimi}</dd></div></dl><div className="actions">
     <button className="secondary" disabled={busy || starred} onClick={() => void run(async () => {
       setStarred(true);
       try { await mutate("/api/preferuar","POST",{ id: trip.id }); setMessage("U ruajt te preferuarat."); }
@@ -50,5 +52,5 @@ export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
     }); }}><label>Ndrysho orën <input type="time" value={time} required onChange={e => setTime(e.target.value)} /></label>
       <button disabled={busy}>Ruaj orën</button></form>}
     {message && <p role="status">{message}</p>}
-  </div>;
+  </div></>;
 }
