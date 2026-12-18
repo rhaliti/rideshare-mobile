@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { Pool, type PoolClient } from "pg";
 import { AppError } from "./errors";
+import { requireOwner } from "./lejet";
 import type { Kerkese, Njoftim, Udhetim } from "./udhetimet";
 import type { Store, Decision, NewTrip } from "./store-types";
 const rideCols = 'id::text, nisja, destinacioni, ora, vendtakimi, vende, shofer_id AS "shoferId", shofer';
@@ -56,7 +57,7 @@ export class PgStore implements Store {
       // Lock the trip first so competing acceptances serialize on the same row.
       const t = (await c.query('SELECT '+rideCols+' FROM udhetimet WHERE id=$1 FOR UPDATE',[ref.udhetim_id])).rows[0] as Udhetim;
       const r = (await c.query('SELECT '+reqCols+' FROM kerkesat WHERE id=$1 FOR UPDATE',[id])).rows[0] as Kerkese;
-      if (t.shoferId !== user) throw new AppError(403, "Vetëm shoferi pronar mund të përgjigjet.");
+      requireOwner(t.shoferId,user);
       if (r.status === decision) return r;
       if (r.status !== "pending") throw new AppError(409, "Kërkesa ka marrë përgjigje.");
       if (decision === "accepted") {

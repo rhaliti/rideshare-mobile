@@ -1,7 +1,7 @@
 # RideShare — Java 4 · PostgreSQL
 
 ## Çfarë ndërtova
-Lista dhe detajet lexojnë nga PostgreSQL përmes PgStore. Skema në aplikacioni/schema.sql krijon tabelat dhe tri udhëtime fiktive. DATABASE_URL qëndron në server.
+Lista dhe detajet lexojnë nga PostgreSQL. Për adresat Neon përdoret NeonStore me drejtuesin serverless. Skema në aplikacioni/schema.sql krijon tabelat dhe tri udhëtime fiktive. DATABASE_URL qëndron në server.
 
 ## Provat që bëra
 ### Prova 1: Ndryshimi në databazë

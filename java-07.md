@@ -3,7 +3,7 @@
 ## Rasti im
 GitHub: rhaliti
 
-Kodi: P7-PA-VENDE, etiketë lokale e provës
+Kodi: P7-909
 
 Skenari i zgjedhur: Rasti 2 · Pa vende
 

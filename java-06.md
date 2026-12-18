@@ -14,7 +14,7 @@ Në Chrome u ndërpre rrjeti i faqes dhe i service worker. Pas hapjes së adres�
 Pas rilidhjes lista online u hap përsëri. Ndryshimi 08:15 → 08:25 → 08:15 i ID 2 u verifikua veçmas në PostgreSQL lokal. Kërkesat kërkojnë lidhje me serverin.
 
 ## Ku gjendet puna
-aplikacioni/public/manifest.webmanifest, sw.js, offline.html dhe src/components/Pwa.tsx. Provat janë te evidence/device-results.json.
+aplikacioni/src/app/manifest.ts, public/sw.js, public/offline.html dhe src/components/Pwa.tsx. Provat janë te evidence/device-results.json.
 
 ## Çfarë mbetet për përmirësim
 Vizita e parë offline nuk ka kopje. Rezervimet dhe të dhënat personale kërkojnë lidhje.

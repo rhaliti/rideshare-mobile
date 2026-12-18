@@ -8,6 +8,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   if (!t) notFound();
   return <main className="narrow"><Link className="back" href="/">← Të gjitha udhëtimet</Link>
     <span className="eyebrow">UDHËTIM #{t.id}</span><h1>{t.nisja} → {t.destinacioni}</h1>
-    <div className="panel"><VeprimeUdhetimi trip={t} /></div>
+    <div className="panel"><VeprimeUdhetimi trip={t} />
+      <p><Link href={`/udhetimi/${t.id}/kerkesa`}>Shiko simulimin e rrjedhës →</Link></p></div>
   </main>;
 }

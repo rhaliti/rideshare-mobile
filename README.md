@@ -24,7 +24,7 @@ Për provë pa shërbime të jashtme, kopjo `.env.example` si `.env.local` dhe m
 
 ## PostgreSQL dhe GitHub
 
-Për të përdorur Neon, ekzekuto `schema.sql` në databazën e zgjedhur dhe vendos `DATABASE_URL` në `.env.local`. Skema krijon tri udhëtime fiktive. Për hyrje reale konfiguro një GitHub OAuth App me callback `http://localhost:3000/api/auth/callback/github` dhe vendos `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` dhe një `AUTH_SECRET` të rastësishëm. Llogaria e hyrë mund të ofrojë udhëtimin e vet te /ofro.
+Për të përdorur Neon, ekzekuto `schema.sql` dhe pastaj `schema-java05.sql` në databazën e zgjedhur. Vendos `DATABASE_URL` në `.env.local`. Skema krijon tri udhëtime fiktive. Për hyrje reale konfiguro një GitHub OAuth App me callback `http://localhost:3000/api/auth/callback/github` dhe vendos `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET` të rastësishëm dhe `NEXTAUTH_URL` me adresën e aplikacionit. Llogaria e hyrë mund të ofrojë udhëtimin e vet te /ofro.
 
 ## Provat
 
@@ -46,7 +46,7 @@ Testi përdor http://127.0.0.1:3137 si parazgjedhje. `TEST_URL` mund ta ndryshoj
 
 ## Publikimi
 
-Në Vercel zgjidh `aplikacioni` si Root Directory. Konfiguro variablat e serverit dhe GitHub OAuth me callback të adresës publike `/api/auth/callback/github`. Përdor databazë Neon dhe ekzekuto skemën para publikimit. Mos publiko skedarë .env ose kredenciale.
+Në Vercel zgjidh `aplikacioni` si Root Directory. Konfiguro variablat e serverit dhe GitHub OAuth me callback të adresës publike `/api/auth/callback/github`. Përdor databazë Neon dhe ekzekuto skemat para publikimit. Mos publiko skedarë .env ose kredenciale.
 
 Workflow GitHub Actions kryen testet me PostgreSQL, kontrollin TypeScript dhe build-in. Publikimi në Vercel kërkon lidhjen e projektit me llogarinë përkatëse.
 

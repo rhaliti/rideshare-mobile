@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { AppError } from "./errors";
+import { requireOwner } from "./lejet";
 import { udhetimet, type Kerkese, type Njoftim, type Udhetim } from "./udhetimet";
 import type { Store, Decision, NewTrip } from "./store-types";
 export class MemoryStore implements Store {
@@ -16,7 +17,7 @@ export class MemoryStore implements Store {
   async updateTime(user: string, trip: string, time: string) {
     const t = this.rides.find(t => t.id === trip);
     if (!t) throw new AppError(404, "Udhëtimi nuk u gjet.");
-    if (t.shoferId !== user) throw new AppError(403, "Vetëm shoferi pronar mund ta ndryshojë orën.");
+    requireOwner(t.shoferId,user);
     t.ora = time; return { ...t };
   }
   async request(user: string, trip: string, meeting: string) {
@@ -36,7 +37,7 @@ export class MemoryStore implements Store {
     const r = this.orders.find(r => r.id === id);
     if (!r) throw new AppError(404, "Kërkesa nuk u gjet.");
     const t = this.rides.find(t => t.id === r.udhetimId)!;
-    if (t.shoferId !== user) throw new AppError(403, "Vetëm shoferi pronar mund të përgjigjet.");
+    requireOwner(t.shoferId,user);
     if (r.status === decision) return { ...r };
     if (r.status !== "pending") throw new AppError(409, "Kërkesa ka marrë përgjigje.");
     if (decision === "accepted") {

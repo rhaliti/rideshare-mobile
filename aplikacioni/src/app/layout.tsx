@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "RideShare · Udhëto drejt AAB",
   description: "Gjej udhëtime të përbashkëta për në AAB.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icon-192.png", apple: "/icon-192.png" }
+  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" }
 };
 export const viewport: Viewport = { themeColor: "#142a35", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
