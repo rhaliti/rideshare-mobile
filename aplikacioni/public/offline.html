@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RideShare · Pa internet</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#142a35;background:#f4f7f7;margin:0;padding:24px}
+main{max-width:680px;margin:auto}h1{letter-spacing:-.04em}article{background:white;border:1px solid #d9e3e7;border-radius:14px;padding:16px;margin:12px 0}
+.notice{background:#fff0d5;padding:14px;border-radius:10px}button{background:#087e72;color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit}
+</style></head><body><main><p>RIDESHARE · AAB</p><h1>Pa internet</h1>
+<p class="notice">Po shfaqet kopja e fundit publike. Kërkesat kërkojnë lidhje.</p>
+<p id="time"></p><div id="list"></div><button id="retry">Provo lidhjen</button></main>
+<script>
+const list=document.getElementById("list");
+try {
+  const data=JSON.parse(localStorage.getItem("rideshare-public") || "null");
+  if (!data) list.textContent="Nuk ka ende listë të ruajtur.";
+  else {
+    document.getElementById("time").textContent="Ruajtur: "+new Date(data.at).toLocaleString("sq");
+    for (const t of data.trips) {
+      const card=document.createElement("article");
+      card.textContent=t.nisja+" → "+t.destinacioni+" · "+t.ora+" · "+t.vende+" vende";
+      list.appendChild(card);
+    }
+  }
+} catch { list.textContent="Kopja nuk mund të lexohet."; }
+document.getElementById("retry").onclick=()=>location.href="/";
+</script></body></html>
