@@ -1,0 +1,24 @@
+{
+  "url": "http://127.0.0.1:3138/",
+  "profile": "Lighthouse mobile, simulated throttling, production build",
+  "metrics": [
+    {
+      "run": 1,
+      "lcp_ms": 754.4507,
+      "cls": 0,
+      "score": 1
+    },
+    {
+      "run": 2,
+      "lcp_ms": 719.44355,
+      "cls": 0,
+      "score": 1
+    },
+    {
+      "run": 3,
+      "lcp_ms": 727.6658,
+      "cls": 0,
+      "score": 1
+    }
+  ]
+}

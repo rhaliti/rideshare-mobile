@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Pamja 375 px",
+    "pass": true
+  },
+  {
+    "name": "Shoferi ndryshon orën e vet",
+    "pass": true
+  },
+  {
+    "name": "Izolimi i kërkesave",
+    "pass": true
+  },
+  {
+    "name": "Udhëtari nuk mund të pranojë",
+    "pass": true
+  },
+  {
+    "name": "Ndërprerja tregon paralajmërim",
+    "pass": true
+  },
+  {
+    "name": "Rilidhja lexon pranimin",
+    "pass": true
+  },
+  {
+    "name": "Vendet rifreskohen",
+    "pass": true
+  },
+  {
+    "name": "Njoftimi hap kërkesën",
+    "pass": true
+  },
+  {
+    "name": "Njoftimi shënohet i lexuar",
+    "pass": true
+  },
+  {
+    "name": "Vetëm një fitues për vendin e fundit",
+    "pass": true
+  },
+  {
+    "name": "Pranimi i përsëritur është idempotent",
+    "pass": true
+  },
+  {
+    "name": "Vendet pas përsëritjes mbeten zero",
+    "pass": true
+  },
+  {
+    "name": "ID e pavlefshme refuzohet",
+    "pass": true
+  },
+  {
+    "name": "Preferimi rikthehet pas gabimit",
+    "pass": true
+  },
+  {
+    "name": "Dalja mbyll sesionin",
+    "pass": true
+  }
+]

@@ -1,5 +1,10 @@
+const errorTag = Symbol.for("rideshare.app-error");
 export class AppError extends Error {
+  readonly [errorTag] = true;
   constructor(public status: number, message: string) { super(message); }
+}
+export function isAppError(e: unknown): e is AppError {
+  return typeof e === "object" && e !== null && (e as AppError)[errorTag] === true;
 }
 export function requireUser(id?: string): string {
   if (!id) throw new AppError(401, "Hyr për të vazhduar.");

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { AppError, requireUser } from "./errors";
+import { AppError, isAppError, requireUser } from "./errors";
 export async function api(fn: () => Promise<unknown>) {
   try { return NextResponse.json(await fn(), { headers: { "Cache-Control": "no-store" } }); }
   catch (e) {
-    if (e instanceof AppError) return NextResponse.json({ error: e.message }, { status: e.status });
+    if (isAppError(e)) return NextResponse.json({ error: e.message }, { status: e.status });
     console.error("RideShare API:", e instanceof Error ? e.message : "Gabim");
     return NextResponse.json({ error: "Nuk u krye veprimi. Provo përsëri." }, { status: 503 });
   }

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "vendndodhja me leje dhe koordinata të simuluara",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "refuzimi nuk bllokon fushën manuale",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "timeout i simuluar përfundon pritjen",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "kopja publike hapet offline",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "lista hapet pas rilidhjes",
+    "pass": true,
+    "detail": ""
+  }
+]

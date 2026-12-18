@@ -38,7 +38,7 @@ export function Dashboard({ mode, id }: { mode: Mode; id?: string }) {
       })}
       {!state.kerkesa.some(r => mode !== "detail" || r.id === id) && <p>Nuk ka kërkesa të lejuara për këtë llogari.</p>}
     </div>}
-    {mode === "notifications" && <div className="stack">{state.njoftimet.map(n => <article className="panel" key={n.id}>
+    {mode === "notifications" && <div className="stack">{state.njoftimet.map(n => <article className="panel" key={n.id} data-request-id={n.kerkeseId}>
       <span className="eyebrow">{n.lexuar ? "LEXUAR" : "E RE"}</span><h2>Kërkesa: {statusText[n.status]}</h2>
       <button disabled={busy} onClick={() => void run(async () => {
         await mutate("/api/njoftimet","PATCH",{ id: n.id }); router.push(`/kerkesa/${n.kerkeseId}`);

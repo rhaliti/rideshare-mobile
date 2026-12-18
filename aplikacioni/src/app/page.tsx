@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getStore } from "@/lib/store";
-import { PublicList } from "@/components/Pwa";
-export default async function Home() {
+import { KartaUdhetimi } from "@/components/KartaUdhetimi";
+export default async function Home({ searchParams }: { searchParams: Promise<{ qyteti?: string }> }) {
+  const query = (await searchParams).qyteti?.trim().slice(0,120) || "";
   let trips;
   try { trips = await getStore().trips(); }
   catch { return <main><h1>RideShare</h1><p className="notice">Nuk u lidhëm me databazën. Kontrollo konfigurimin dhe provo përsëri.</p></main>; }
@@ -16,6 +17,12 @@ export default async function Home() {
     </section>
     <section className="content"><div className="section-heading"><div><span className="eyebrow">ZBULO</span><h2>Udhëtimet</h2></div>
       <Link className="secondary" href="/ofro">Ofro udhëtim +</Link></div>
-      <PublicList initial={trips} /></section>
+      <form className="search" action="/" method="get"><label>Qyteti i nisjes
+        <input name="qyteti" placeholder="Kërko qytetin…" defaultValue={query} maxLength={120} /></label>
+        <button>Kërko</button></form>
+      <div className="trip-list">{trips.filter(t => t.nisja.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(t =>
+        <KartaUdhetimi key={t.id} udhetim={t} />)}</div>
+      {!trips.some(t => t.nisja.toLocaleLowerCase().includes(query.toLocaleLowerCase())) && <p>Nuk u gjet udhëtim.</p>}
+    </section>
   </main>;
 }

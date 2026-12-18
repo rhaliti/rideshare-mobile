@@ -17,6 +17,17 @@ test("PostgreSQL: transaksionet, autorizimi dhe vendi i fundit", { skip: !url },
     await c.query(await readFile("schema.sql","utf8"));
     const scoped = new URL(url!); scoped.searchParams.set("options","-c search_path="+schema);
     store = new PgStore(scoped.toString());
+    await store.updateTime("demo-driver","2","08:25");
+    assert.equal((await store.trip("2"))?.ora,"08:25");
+    assert.equal((await store.trips()).find(t=>t.id==="2")?.ora,"08:25");
+    await store.updateTime("demo-driver","2","08:15");
+    assert.equal((await c.query("SELECT * FROM udhetimet WHERE false")).rowCount,0);
+    assert.equal((await store.trips()).length,3);
+    const missingUrl = new URL(url!);
+    missingUrl.pathname = "/missing_"+randomUUID().replaceAll("-","");
+    const disconnected = new PgStore(missingUrl.toString());
+    try { await assert.rejects(disconnected.trips()); } finally { await disconnected.close(); }
+    await assert.rejects(store.updateTime("other","1","09:00"), e => e instanceof AppError && e.status === 403);
     const a = await store.request("a","2","Stacioni");
     const b = await store.request("b","2","Stacioni");
     await assert.rejects(store.decide("other",a.id,"accepted"), e => e instanceof AppError && e.status === 403);
