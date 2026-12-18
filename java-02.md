@@ -1,33 +1,27 @@
-
 # RideShare — Java 2
 
-**Shkurtesat:** MVP (Minimum Viable Product – produkti minimal i përdorshëm); AI (Artificial Intelligence – inteligjencë artificiale).
-
 ## 1. Problemi
-[PLOTËSO] Çfarë vështirësie kanë studentët që udhëtojnë për në AAB?
+Arta ka nevojë të shkojë në AAB. Dreni ka dy vende të lira. RideShare i lidh duke i treguar Artës udhëtimin. Ajo kërkon vend dhe pret pranimin e Drenit.
 
 ## 2. Përdoruesit
-[PLOTËSO] Çfarë dëshiron shoferi? Çfarë dëshiron udhëtari?
+Udhëtari kërkon transport dhe sheh vendet e lira. Shoferi ofron vende dhe pranon ose refuzon kërkesat.
 
 ## 3. Tri ekranet
-1. Lista e udhëtimeve: [PLOTËSO]
-2. Detajet e udhëtimit: [PLOTËSO]
-3. Kërkesa në pritje: [PLOTËSO]
+1. Lista tregon destinacionin, orën dhe vendet. Prekja hap detajet.
+2. Detajet tregojnë shoferin dhe butonin Kërko vend. Me zero vende butoni çaktivizohet.
+3. Kërkesa shfaqet Në pritje deri në përgjigjen e shoferit.
 
 ## 4. MVP — vetëm tri veçori
-[PLOTËSO] Cilat tri veprime duhet të funksionojnë në versionin e parë?
+Lista e udhëtimeve; kërkesa për vend nga detajet; statusi i kërkesës.
 
 ## 5. Çfarë e lëmë për më vonë?
-[PLOTËSO] Shëno dy gjëra që nuk na duhen ende.
+Pagesat dhe gjurmimin në hartë.
 
 ## 6. Si e provoj?
-[PLOTËSO] Çfarë duhet të ndodhë kur kërkoj një vend?
-[PLOTËSO] Çfarë ndodh nëse nuk ka vende të lira?
+Kërkoj vend dhe kontrolloj statusin Në pritje. Me zero vende kontrolloj që butoni të jetë i çaktivizuar. Pas pranimit statusi bëhet Konfirmuar.
 
 ## 7. Prova me kolegun
-[PLOTËSO] Ku u hutua kolegu dhe çfarë ndryshova në skicë?
+Prova me kolegun mbetet për t’u bërë. Skica thekson butonin dhe gjendjen pa vende. Pas provës do të shënoj ku u hutua kolegu dhe çfarë ndryshova.
 
 ## 8. Ndihma nga AI
-[PLOTËSO] Shëno çfarë ndihme more dhe çfarë kontrollove vetë, ose shkruaj: Nuk përdora AI.
-
-Hiqi shenjat e plotësimit pasi t'i zëvendësosh me përgjigjet e tua.
+AI ndihmoi me draftin e planit dhe skicën. Kontrolli personal dhe prova me kolegun mbeten për t’u bërë.
