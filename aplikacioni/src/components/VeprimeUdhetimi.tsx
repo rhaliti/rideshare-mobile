@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Udhetim, Kerkese } from "@/lib/udhetimet";
 import { mutate } from "@/lib/client";
 import { useLiveState } from "./LiveState";
+import { Vendtakimi } from "./Vendtakimi";
 export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
   const router = useRouter();
   const { state } = useLiveState();
@@ -12,8 +13,6 @@ export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
   const [time, setTime] = useState(trip.ora);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [location, setLocation] = useState("");
-  const [waiting, setWaiting] = useState(false);
   const [starred, setStarred] = useState(false);
   useEffect(() => { setStarred(!!state?.preferuarat.includes(trip.id)); }, [state,trip.id]);
   const current = state?.udhetimet.find(t => t.id === trip.id) || trip;
@@ -23,14 +22,6 @@ export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
     try { await fn(); } catch (e) { setMessage(e instanceof Error ? e.message : "Provo përsëri."); }
     finally { setBusy(false); }
   }
-  function locate() {
-    if (!navigator.geolocation) { setLocation("Vendndodhja nuk mbështetet. Shkruaj vendtakimin manualisht."); return; }
-    setWaiting(true); setLocation("Po kërkojmë vendndodhjen…");
-    navigator.geolocation.getCurrentPosition(p => {
-      setWaiting(false); setLocation(`Pozicioni u mor · saktësia ±${Math.round(p.coords.accuracy)} m. Koordinatat mbeten në pajisje.`);
-    }, () => { setWaiting(false); setLocation("Vendndodhja nuk u mor. Shkruaj vendtakimin manualisht."); },
-    { timeout: 10000, maximumAge: 0, enableHighAccuracy: true });
-  }
   return <><dl className="details"><div><dt>Ora</dt><dd>{current.ora}</dd></div>
     <div><dt>Shoferi</dt><dd>{current.shofer}</dd></div><div><dt>Vende të lira</dt><dd>{current.vende}</dd></div>
     <div><dt>Vendtakimi</dt><dd>{current.vendtakimi}</dd></div></dl><div className="actions">
@@ -39,9 +30,7 @@ export function VeprimeUdhetimi({ trip }: { trip: Udhetim }) {
       try { await mutate("/api/preferuar","POST",{ id: trip.id }); setMessage("U ruajt te preferuarat."); }
       catch (e) { setStarred(false); throw e; }
     })}>{starred ? "★ E preferuar" : "☆ Ruaj si të preferuar"}</button>
-    <label>Vendtakimi <input value={meeting} maxLength={120} onChange={e => setMeeting(e.target.value)} /></label>
-    <button className="subtle" disabled={waiting} onClick={locate}>Përdor vendndodhjen</button>
-    {location && <p role="status">{location}</p>}
+    <Vendtakimi initial={trip.vendtakimi} onConfirm={setMeeting} />
     <button disabled={!current.vende || busy || !meeting.trim()} onClick={() => void run(async () => {
       const r = await mutate<Kerkese>("/api/kerkesa","POST",{ udhetimId: trip.id, vendtakimi: meeting });
       router.push(`/kerkesa/${r.id}`);

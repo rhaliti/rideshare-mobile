@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 export function Pwa() {
   useEffect(() => {
+    if (location.pathname === "/java-08-test") return;
     if ("serviceWorker" in navigator && window.isSecureContext)
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     const snapshot = async () => {

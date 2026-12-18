@@ -1,0 +1,13 @@
+{
+  "method": "Chrome headless, geolocation e simuluar, komponenti i përbashkët Vendtakimi",
+  "checks": [
+    {"name":"initial","pass":true},
+    {"name":"manual","pass":true},
+    {"name":"draft","pass":true},
+    {"name":"blank","pass":true},
+    {"name":"accepted","pass":true},
+    {"name":"denied","pass":true},
+    {"name":"timeout","pass":true},
+    {"name":"unavailable","pass":true}
+  ]
+}

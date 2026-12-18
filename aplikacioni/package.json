@@ -9,7 +9,8 @@
     "test": "tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "audit:perf": "node scripts/lighthouse.mjs",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:week08": "node scripts/week08-smoke.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

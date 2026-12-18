@@ -1,7 +1,7 @@
 # RideShare — Java 8
 
 ## Çfarë ndërtova
-Te detajet mund të shkruhet vendtakimi. Butoni i vendndodhjes kërkon leje vetëm pas klikimit dhe tregon saktësinë. Koordinatat mbeten në pajisje.
+Te detajet mund të shkruhet dhe konfirmohet vendtakimi. Komponenti Vendtakimi përdoret edhe te faqja /java-08-test. Butoni i vendndodhjes kërkon leje vetëm pas klikimit dhe tregon saktësinë. Koordinatat mbeten në pajisje.
 
 ## Provat që bëra
 ### Prova 1: Leja nuk kërkohet sapo hapet faqja
@@ -21,6 +21,8 @@ Prova përdori emulim në Chrome. Mbetet prova me sensorin e një telefoni fizik
 
 ## Ndihma nga AI
 AI ndihmoi me kodin dhe provat e lejes. Prova me kolegun mbetet për t’u bërë.
+
+Prova lokale npm run test:week08 kaloi për hyrjen manuale, ndryshimin pa konfirmim, tekstin bosh, suksesin, refuzimin, timeout dhe mungesën e mbështetjes.
 
 ## Prova me një hyrje të re
 U provua fusha manuale pas refuzimit të lejes. Për tekst vetëm me hapësira, API e refuzon hyrjen përmes validimit validText. Prova me kolegun mbetet e hapur.
